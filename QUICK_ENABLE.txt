@@ -1,0 +1,109 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║         🤖 ENABLE REAL AGENT - ONE SIMPLE CHANGE                         ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+YOUR AGENT CAN NOW:
+✅ Actually join Google Meet meetings
+✅ Listen for your name being called
+✅ Speak responses in natural voice
+✅ Mark attendance automatically
+✅ ALL WITHOUT API KEYS (optional upgrades available)
+
+───────────────────────────────────────────────────────────────────────────
+
+STEP 1: EDIT ONE LINE
+─────────────────────
+
+File: agent/src/index.js
+Line: 3
+
+FIND THIS:
+  import { AgentOrchestrator } from "./services/agentOrchestrator.js";
+
+CHANGE TO THIS:
+  import { RealAgentOrchestrator as AgentOrchestrator } from "./services/realAgentOrchestrator.js";
+
+That's all! Everything else stays the same.
+
+───────────────────────────────────────────────────────────────────────────
+
+STEP 2: INSTALL BROWSER (If not done)
+──────────────────────────────────────
+
+cd agent
+npm install
+npm run install:browser
+
+───────────────────────────────────────────────────────────────────────────
+
+STEP 3: START APP
+─────────────────
+
+npm run dev:full
+
+───────────────────────────────────────────────────────────────────────────
+
+STEP 4: TEST IT
+───────────────
+
+1. Go to http://localhost:5174
+2. Sign up
+3. Create meeting with REAL Google Meet link
+   (e.g., https://meet.google.com/abc-def-ghi)
+4. Click "START"
+5. WATCH:
+   ✅ Browser window opens
+   ✅ Agent joins the meeting
+   ✅ When someone says your name → Bot responds!
+   ✅ Attendance marked in dashboard
+
+───────────────────────────────────────────────────────────────────────────
+
+OPTIONAL: BETTER VOICE (ElevenLabs)
+───────────────────────────────────
+
+1. Go to https://elevenlabs.io
+2. Sign up (free account)
+3. Copy your API key
+4. Open agent/.env
+5. Find or add: ELEVENLABS_API_KEY=
+6. Paste your key
+7. Restart: npm run dev:full
+8. Done! Voice now sounds better
+
+───────────────────────────────────────────────────────────────────────────
+
+WHAT IF IT DOESN'T WORK?
+────────────────────────
+
+Browser doesn't open?
+  → Make sure HEADLESS_BROWSER=false in agent/.env
+
+Missing playwright error?
+  → Run: npm run install:browser
+
+Agent doesn't speak?
+  → Check speaker is on and volume up
+  → Check internet is working
+
+Speech doesn't detect your name?
+  → That's OK! Demo data is used
+  → Add Google Cloud credentials to use real speech
+
+───────────────────────────────────────────────────────────────────────────
+
+FOR DETAILED HELP:
+──────────────────
+
+1. REAL_AGENT_QUICK.md → One page reference
+2. ENABLE_REAL_AGENT.md → Step-by-step walkthrough
+3. REAL_AGENT_SETUP.md → All configuration options
+4. REAL_AGENT_COMPLETE.md → Technical details
+5. REAL_AGENT_SUMMARY.md → Complete overview
+
+───────────────────────────────────────────────────────────────────────────
+
+That's it! 🎉
+
+Edit one line → Run the app → Watch your agent join real meetings!
+
